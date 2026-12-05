@@ -799,39 +799,72 @@
 
         <h3>Choose payment method</h3>
 
-        <div class="payment-methods">
+<div class="payment-methods">
 
-            <button type="button" class="payment-card visa-card" onclick="payWithCard()">
-                <span class="visa-logo">VISA</span>
-            </button>
+    <!-- VISA -->
+    <button type="button" class="payment-card visa-card" onclick="payWithCard('Visa')">
+        <svg class="pay-svg" viewBox="0 0 80 26" aria-label="Visa">
+            <text x="4" y="21" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" font-style="italic" fill="#1A1F71">VISA</text>
+        </svg>
+    </button>
 
-            <button type="button" class="payment-card mastercard-card" onclick="payWithCard()">
-                <span class="mc-logo">
-                    <span class="mc-circle mc-red"></span>
-                    <span class="mc-circle mc-orange"></span>
-                </span>
-            </button>
+    <!-- MASTERCARD -->
+    <button type="button" class="payment-card mc-card" onclick="payWithCard('Mastercard')">
+        <svg class="pay-svg" viewBox="0 0 64 32" aria-label="Mastercard">
+            <circle cx="24" cy="16" r="12" fill="#EB001B" />
+            <circle cx="40" cy="16" r="12" fill="#F79E1B" fill-opacity="0.88" />
+        </svg>
+        <span class="pay-sub">Mastercard</span>
+    </button>
 
-            <button type="button" class="payment-card gpay-card" onclick="payWithCard()">
-                <span class="g-logo">G</span>
-                <span class="gpay-text">Pay</span>
-            </button>
+    <!-- GOOGLE PAY -->
+    <button type="button" class="payment-card gpay-card" onclick="payWithCard('Google Pay')">
+        <svg class="pay-svg" viewBox="0 0 96 28" aria-label="Google Pay">
+            <text x="2" y="21" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#3c4043">G</text>
+            <text x="18" y="21" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#5f6368">Pay</text>
+        </svg>
+    </button>
 
-            <button type="button" class="payment-card applepay-card" onclick="payWithCard()">
-                <span class="apple-logo"></span>
-                <span>Pay</span>
-            </button>
+    <!-- APPLE PAY -->
+    <button type="button" class="payment-card apple-card" onclick="payWithCard('Apple Pay')">
+        <svg class="pay-svg" viewBox="0 0 96 28" aria-label="Apple Pay">
+            <text x="4" y="21" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111111"> Pay</text>
+        </svg>
+    </button>
 
-            <button type="button" class="payment-card paypal-card" onclick="payWithPayPal()">
-                <span class="paypal-pay">Pay</span>
-                <span class="paypal-pal">Pal</span>
-            </button>
+    <!-- PAYPAL -->
+    <button type="button" class="payment-card paypal-card" onclick="payWithPayPal()">
+        <svg class="pay-svg" viewBox="0 0 96 28" aria-label="PayPal">
+            <text x="4" y="21" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" font-style="italic" fill="#003087">Pay</text>
+            <text x="38" y="21" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" font-style="italic" fill="#0079C1">Pal</text>
+        </svg>
+    </button>
 
-            <button type="button" class="payment-card binance-card" onclick="payWithBinance()">
-                <span>Binance Pay</span>
-            </button>
+    <!-- BINANCE PAY -->
+    <button type="button" class="payment-card binance-card" onclick="payWithBinance()">
+        <svg class="pay-svg-icon" viewBox="0 0 28 28" aria-hidden="true">
+            <polygon points="14,2 18,6 14,10 10,6" fill="#F3BA2F" />
+            <polygon points="14,18 18,22 14,26 10,22" fill="#F3BA2F" />
+            <polygon points="2,14 6,10 10,14 6,18" fill="#F3BA2F" />
+            <polygon points="18,14 22,10 26,14 22,18" fill="#F3BA2F" />
+            <polygon points="14,11 17,14 14,17 11,14" fill="#F3BA2F" />
+        </svg>
+        <span class="pay-label">Binance Pay</span>
+    </button>
 
-        </div>
+    <!-- AIRTEL MONEY -->
+    <button type="button" class="payment-card airtel-card" onclick="payWithMobileMoney('Airtel Money')">
+        <span class="badge-pill airtel-pill">airtel</span>
+        <span class="pay-label">Airtel Money</span>
+    </button>
+
+    <!-- M-PESA -->
+    <button type="button" class="payment-card mpesa-card" onclick="payWithMobileMoney('M-Pesa')">
+        <span class="badge-pill mpesa-pill">M-PESA</span>
+        <span class="pay-label">M-Pesa</span>
+    </button>
+
+</div>
 
         <p id="paymentMessage"></p>
 
