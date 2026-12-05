@@ -336,6 +336,10 @@ function payWithBinance() {
     handleDonation("Binance Pay");
 }
 
-function payWithCard() {
-    handleDonation("Card (Visa/Mastercard)");
+function payWithCard(brandName) {
+    handleDonation(brandName || "Card (Visa/Mastercard)");
+}
+
+function payWithMobileMoney(providerName) {
+    handleDonation(providerName);
 }
