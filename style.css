@@ -197,14 +197,14 @@ button {
 
 .donation-box {
     position: relative;
-    width: min(480px, 100%);
+    width: min(500px, 100%);
     max-height: 90vh;
     overflow-y: auto;
-    background: var(--white);
-    color: var(--text-dark);
+    background: #ffffff;
+    color: #1d2b21;
     border-radius: 16px;
     padding: 28px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
 .close-donation {
@@ -215,32 +215,37 @@ button {
     background: transparent;
     font-size: 26px;
     line-height: 1;
-    color: var(--text);
+    color: #526058;
     cursor: pointer;
 }
 
 .amount-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 12px 0 16px;
+    gap: 8px;
+    margin: 10px 0 14px;
 }
 
 .amount-options button {
-    padding: 10px 16px;
-    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border: 1px solid #d5e0d7;
     border-radius: 8px;
-    background: var(--green-soft);
-    color: var(--text-dark);
+    background: #f4f8f4;
+    color: #1d2b21;
     font-weight: 600;
     cursor: pointer;
+}
+
+.amount-options button:hover {
+    border-color: #2f7d43;
+    background: #eaf5ec;
 }
 
 #customAmount {
     width: 100%;
     padding: 10px 12px;
-    margin-bottom: 18px;
-    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    border: 1px solid #d5e0d7;
     border-radius: 8px;
     font-size: 15px;
 }
@@ -249,16 +254,67 @@ button {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 .payment-card {
-    padding: 12px;
-    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #dce4de;
     border-radius: 10px;
-    background: var(--white);
-    font-weight: 600;
+    background: #ffffff;
     cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.payment-card:hover {
+    transform: translateY(-1px);
+    border-color: #2f7d43;
+    box-shadow: 0 6px 16px rgba(23, 77, 42, 0.1);
+}
+
+.pay-svg {
+    height: 22px;
+    width: auto;
+}
+
+.pay-svg-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.pay-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1d2b21;
+}
+
+.pay-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.badge-pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+}
+
+.airtel-pill {
+    background: #e40000;
+}
+
+.mpesa-pill {
+    background: #16a34a;
 }
 
 #paymentMessage {
