@@ -1,5 +1,5 @@
 /* =========================================
-   TJEPUCHO — PROFESSIONAL WEBSITE JAVASCRIPT
+   TIJEPUCHO — PROFESSIONAL WEBSITE JAVASCRIPT
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -181,77 +181,106 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
+    /* =====================================
+       DONATION MODAL BACKDROP CLICK
+    ===================================== */
+
+    const donationModal =
+        document.getElementById("donationModal");
+
+    if (donationModal) {
+
+        donationModal.addEventListener("click", function (event) {
+
+            if (event.target === donationModal) {
+
+                closeDonation();
+
+            }
+
+        });
+
+    }
+
 });
+
+
+// =========================
+// SUPABASE CONNECTION
+// =========================
+
+const SUPABASE_URL = "https://hfuabyrqbvfzuvhdxzvf.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_-ltslBHtsG9r-9g2rnJITg_4Ka3n1M9";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+
 // =========================
 // DONATION MODAL
 // =========================
 
 let selectedAmount = 0;
 
+function setPaymentMessage(text, isError) {
+    const messageEl = document.getElementById("paymentMessage");
+
+    if (!messageEl) {
+        return;
+    }
+
+    messageEl.textContent = text;
+    messageEl.style.color = isError ? "#b91c1c" : "#174d2a";
+}
+
 function openDonation() {
-    document.getElementById("donationModal").style.display = "flex";
+    const modal = document.getElementById("donationModal");
+
+    if (modal) {
+        modal.style.display = "flex";
+        setPaymentMessage("", false);
+    }
 }
 
 function closeDonation() {
-    document.getElementById("donationModal").style.display = "none";
+    const modal = document.getElementById("donationModal");
+
+    if (modal) {
+        modal.style.display = "none";
+    }
 }
 
 function selectAmount(amount) {
     selectedAmount = amount;
-    document.getElementById("customAmount").value = amount;
+    const customInput = document.getElementById("customAmount");
+
+    if (customInput) {
+        customInput.value = amount;
+    }
+
+    setPaymentMessage("", false);
 }
 
 function getDonationAmount() {
-    const customAmount =
-        document.getElementById("customAmount").value;
+    const customInput = document.getElementById("customAmount");
+    const customValue = customInput ? Number(customInput.value) : 0;
 
-    if (customAmount && Number(customAmount) > 0) {
-        return Number(customAmount);
+    if (customValue > 0) {
+        return customValue;
     }
 
-    return selectedAmount;
+    return selectedAmount > 0 ? selectedAmount : 0;
 }
 
-function payWithPayPal() {
-    const amount = getDonationAmount();
 
-    if (!amount) {
-        alert("Please select or enter a donation amount.");
-        return;
-    }
+// =========================
+// SAVE & HANDLE DONATIONS
+// =========================
 
-    alert("PayPal donation selected: $" + amount);
-}
-
-function payWithBinance() {
-    const amount = getDonationAmount();
-
-    if (!amount) {
-        alert("Please select or enter a donation amount.");
-        return;
-    }
-
-    alert("Binance Pay donation selected: $" + amount);
-}
-function payWithCard() {
-    const amount = getDonationAmount();
-
-    if (!amount) {
-        alert("Please select or enter a donation amount.");
-        return;
-    }
-
-    alert("Visa / Mastercard donation selected: $" + amount);
-}
-// SUPABASE CONNECTION
-const SUPABASE_URL = "https://hfuabyrqbvfzuvhdxzvf.supabase.co";
-
-const SUPABASE_ANON_KEY = "sb_publishable_-ltslBHtsG9r-9g2rnJITg_4Ka3n1M9";
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
-// SAVE DONATION TO SUPABASE
 async function saveDonation(amount, paymentMethod) {
     const { data, error } = await supabaseClient
         .from("donations")
@@ -266,9 +295,47 @@ async function saveDonation(amount, paymentMethod) {
 
     if (error) {
         console.error("Donation error:", error);
-        alert("There was a problem recording your donation. Please try again.");
+        setPaymentMessage(
+            "Could not record your donation right now. Please try again.",
+            true
+        );
         return false;
     }
 
     return true;
+}
+
+async function handleDonation(paymentMethod) {
+    const amount = getDonationAmount();
+
+    if (!amount || amount <= 0) {
+        setPaymentMessage(
+            "Please select or enter a valid donation amount first.",
+            true
+        );
+        return;
+    }
+
+    setPaymentMessage("Recording your $" + amount + " donation...", false);
+
+    const saved = await saveDonation(amount, paymentMethod);
+
+    if (saved) {
+        setPaymentMessage(
+            "Recorded $" + amount + " via " + paymentMethod + ". Complete your transfer to finalize.",
+            false
+        );
+    }
+}
+
+function payWithPayPal() {
+    handleDonation("PayPal");
+}
+
+function payWithBinance() {
+    handleDonation("Binance Pay");
+}
+
+function payWithCard() {
+    handleDonation("Card (Visa/Mastercard)");
 }
