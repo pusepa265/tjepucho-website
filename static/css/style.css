@@ -519,3 +519,19 @@ h2 {
 #initiatives .card[data-goal*="vulnerable"] h3 {
   color: #b45309;
 }
+
+
+/* Enlarge top navigation logo for clearer visibility */
+.site-header .brand-logo,
+.nav-row .brand-logo {
+  width: 52px;
+  height: 52px;
+  max-height: 52px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.site-header .nav-row {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  gap: 10px;
+}
