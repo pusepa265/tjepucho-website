@@ -1017,3 +1017,19 @@ button:focus-visible {
   outline: 2px solid #1f6f4a;
   outline-offset: 2px;
 }
+
+/* Top-left 150px x 150px header logo */
+.site-logo-150 {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  flex: 0 0 150px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
