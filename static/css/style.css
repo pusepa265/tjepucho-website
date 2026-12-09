@@ -524,10 +524,15 @@ h2 {
 /* Enlarge top navigation logo for clearer visibility */
 .site-header .brand-logo,
 .nav-row .brand-logo {
-  width: 52px;
-  height: 52px;
-  max-height: 52px;
-  object-fit: contain;
+  display: block !important;
+  width: 63px !important;
+  height: 63px !important;
+  min-width: 63px !important;
+  max-height: 63px !important;
+  object-fit: contain !important;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 3px;
   flex: 0 0 auto;
 }
 .site-header .nav-row {
