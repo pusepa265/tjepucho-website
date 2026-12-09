@@ -33,21 +33,39 @@ def create_donation():
     method = (data.get("method") or "").strip()
     amount = data.get("amount")
 
-    try:
-        amount_val = float(amount)
-    except (TypeError, ValueError):
-        return jsonify({"ok": False, "error": "Please enter a valid donation amount."}), 400
-
-    if amount_val <= 0:
-        return jsonify({"ok": False, "error": "Donation amount must be greater than zero."}), 400
-
     if not method:
         return jsonify({"ok": False, "error": "Please select a payment method."}), 400
 
+    mobile_methods = {"Airtel Money", "TNM MPAMBA"}
+    amount_val = None
+
+    if method in mobile_methods:
+        try:
+            amount_val = float(amount)
+        except (TypeError, ValueError):
+            return jsonify({"ok": False, "error": "Please enter a valid donation amount."}), 400
+
+        if amount_val <= 0:
+            return jsonify({"ok": False, "error": "Donation amount must be greater than zero."}), 400
+    elif amount is not None and str(amount).strip() != "":
+        try:
+            parsed = float(amount)
+            if parsed > 0:
+                amount_val = parsed
+        except (TypeError, ValueError):
+            amount_val = None
+
+    if amount_val is not None:
+        msg = f"Donation request logged for {donor_name} ({amount_val:.2f} via {method})."
+        ref_suffix = str(int(amount_val * 100))
+    else:
+        msg = f"Donation request logged for {donor_name} via {method}."
+        ref_suffix = "CARD"
+
     return jsonify({
         "ok": True,
-        "message": f"Donation request logged for {donor_name} ({amount_val:.2f} via {method}).",
-        "reference": f"TJP-{method.upper().replace(' ', '')[:6]}-{int(amount_val * 100)}",
+        "message": msg,
+        "reference": f"TJP-{method.upper().replace(' ', '')[:6]}-{ref_suffix}",
     }), 201
 
 
