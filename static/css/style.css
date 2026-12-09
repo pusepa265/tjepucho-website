@@ -614,3 +614,23 @@ h2 {
   color: #334155;
   background: #f8fafc;
 }
+
+
+/* Top-left header logo styling */
+.site-header .brand {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.site-header .brand-logo,
+.nav-row .brand-logo {
+  display: block !important;
+  width: 44px;
+  height: 44px;
+  max-height: 44px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 2px;
+  flex: 0 0 auto;
+}
