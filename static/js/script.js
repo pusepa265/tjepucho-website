@@ -21,6 +21,7 @@
   const cardCvvEl = document.getElementById("cardCvv");
   const mobileNameEl = document.getElementById("mobileDonorName");
   const mobilePhoneEl = document.getElementById("mobilePhone");
+  const mobileAmountEl = document.getElementById("mobileAmount");
   const paypalEmailEl = document.getElementById("paypalEmail");
 
   let selectedMethod = "";
@@ -140,6 +141,7 @@
       if (selectedMethod === "Airtel Money" || selectedMethod === "TNM MPAMBA") {
         const donorName = (mobileNameEl?.value || "").trim();
         const phoneNumber = (mobilePhoneEl?.value || "").trim();
+        const amountVal = parseFloat(mobileAmountEl?.value || "");
 
         if (!donorName) {
           if (statusEl) statusEl.textContent = "Please enter the donor's name.";
@@ -149,8 +151,13 @@
           if (statusEl) statusEl.textContent = "Please enter the phone number.";
           return;
         }
+        if (!Number.isFinite(amountVal) || amountVal <= 0) {
+          if (statusEl) statusEl.textContent = "Please enter a valid donation amount.";
+          return;
+        }
         payload.donor_name = donorName;
         payload.phone_number = phoneNumber;
+        payload.amount = amountVal;
       }
 
       if (selectedMethod === "PayPal") {
@@ -178,7 +185,11 @@
         }
 
         if (statusEl) {
-          statusEl.textContent = `${data.message} (Ref: ${data.reference})`;
+          const isMobileMoney = payload.method === "Airtel Money" || payload.method === "TNM MPAMBA";
+          const promptNote = isMobileMoney && payload.phone_number
+            ? ` Check ${payload.phone_number} for the ${payload.method} prompt.`
+            : "";
+          statusEl.textContent = `${data.message} (Ref: ${data.reference}).${promptNote}`;
         }
         form.reset();
         resetDonationUI();
