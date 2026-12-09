@@ -136,15 +136,32 @@
           <input type="text" id="cardNumber" name="card_number" class="field-input" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" />
 
           <div class="field-row">
-            <div id="expiryWrap" class="field-col" hidden>
-              <label for="cardExpiry" class="field-label">Expiry Date</label>
-              <input type="text" id="cardExpiry" name="card_expiry" class="field-input" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" />
+            <div class="field-col">
+              <label for="cardExpiryMonth" class="field-label">Expiration Month</label>
+              <select id="cardExpiryMonth" name="card_expiry_month" class="field-input" autocomplete="cc-exp-month">
+                <option value="">MM</option>
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
             </div>
             <div class="field-col">
-              <label for="cardCvv" class="field-label">CVV</label>
-              <input type="password" id="cardCvv" name="card_cvv" class="field-input" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" />
+              <label for="cardExpiryYear" class="field-label">Expiration Year</label>
+              <input type="text" id="cardExpiryYear" name="card_expiry_year" class="field-input" inputmode="numeric" autocomplete="cc-exp-year" placeholder="YY" maxlength="2" />
             </div>
           </div>
+
+          <label for="cardCvv" class="field-label">CVV</label>
+          <input type="password" id="cardCvv" name="card_cvv" class="field-input" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" />
         </div>
 
         <div id="mobileMoneyFields" class="method-fields" hidden>
