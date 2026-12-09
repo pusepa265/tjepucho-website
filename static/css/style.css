@@ -968,3 +968,14 @@ h2 {
   font-size: 0.95rem;
   flex: 0 0 auto;
 }
+
+/* Top header location icon alignment */
+.header-loc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  line-height: 1;
+  vertical-align: -1px;
+  margin-right: 2px;
+}
