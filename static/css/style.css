@@ -525,10 +525,10 @@ h2 {
 .site-header .brand-logo,
 .nav-row .brand-logo {
   display: block !important;
-  width: 73px !important;
-  height: 73px !important;
-  min-width: 73px !important;
-  max-height: 73px !important;
+  width: 100px !important;
+  height: 100px !important;
+  min-width: 100px !important;
+  max-height: 100px !important;
   object-fit: contain !important;
   border-radius: 8px;
   background: #ffffff;
