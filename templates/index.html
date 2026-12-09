@@ -113,12 +113,26 @@
 
         <span class="field-label">Choose Payment Method</span>
         <div class="payment-grid" id="paymentMethods">
-          <button type="button" class="pay-option" data-method="Airtel Money">Airtel Money</button>
-          <button type="button" class="pay-option" data-method="M-Pesa">M-Pesa</button>
-          <button type="button" class="pay-option" data-method="Binance Pay">Binance Pay</button>
-          <button type="button" class="pay-option" data-method="PayPal">PayPal</button>
-          <button type="button" class="pay-option" data-method="Card">Card</button>
-          <button type="button" class="pay-option" data-method="Mobile Wallet">Mobile Wallet</button>
+          <button type="button" class="pay-option" data-method="Visa Card">
+            <img src="{{ url_for('static', filename='images/visa-logo.png') }}" alt="Visa Card" class="pay-logo" onerror="this.style.display='none'" />
+            <span>Visa Card</span>
+          </button>
+          <button type="button" class="pay-option" data-method="PayPal">
+            <img src="{{ url_for('static', filename='images/paypal-logo.jpeg') }}" alt="PayPal" class="pay-logo" onerror="this.style.display='none'" />
+            <span>PayPal</span>
+          </button>
+          <button type="button" class="pay-option" data-method="Mastercard">
+            <img src="{{ url_for('static', filename='images/mastercard-logo.jpeg') }}" alt="Mastercard" class="pay-logo" onerror="this.style.display='none'" />
+            <span>Mastercard</span>
+          </button>
+          <button type="button" class="pay-option" data-method="Airtel Money">
+            <img src="{{ url_for('static', filename='images/airtel-money-logo.png') }}" alt="Airtel Money" class="pay-logo" onerror="this.style.display='none'" />
+            <span>Airtel Money</span>
+          </button>
+          <button type="button" class="pay-option" data-method="TNM MPAMBA">
+            <img src="{{ url_for('static', filename='images/tnm-mpamba-logo.jpeg') }}" alt="TNM MPAMBA" class="pay-logo" onerror="this.style.display='none'" />
+            <span>TNM MPAMBA</span>
+          </button>
         </div>
 
         <button type="submit" class="btn btn-primary btn-full">Continue</button>

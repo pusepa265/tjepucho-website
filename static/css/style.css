@@ -357,3 +357,17 @@ h2 {
     display: none;
   }
 }
+
+.pay-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.pay-logo {
+  height: 20px;
+  width: auto;
+  max-width: 34px;
+  object-fit: contain;
+  border-radius: 3px;
+}
