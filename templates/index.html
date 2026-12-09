@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TIJEPUCHO | Titemwane Jenda PUSEPA Charity Organisation</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <meta name="description" content="TIJEPUCHO (Titemwane Jenda PUSEPA Charity Organisation) in Jenda, Mzimba, Malawi advances human dignity, community well-being, health and sanitation, and environmental stewardship." />
+  <meta name="keywords" content="TIJEPUCHO, Titemwane Jenda PUSEPA Charity Organisation, Jenda, Mzimba, Malawi, environmental conservation, sanitation, community development, charity" />
+  <meta property="og:title" content="TIJEPUCHO | Titemwane Jenda PUSEPA Charity Organisation" />
+  <meta property="og:description" content="Advancing human well-being, community resilience, and environmental sustainability in Jenda, Mzimba, Malawi." />
+  <meta property="og:type" content="website" />
+
 </head>
 <body>
   <header class="site-header">
@@ -156,22 +162,27 @@
           </p>
           <div class="challenge-grid">
             <article class="challenge-card">
+                <img src="/static/images/bare-land.jpeg" alt="Degraded Land in Jenda, Mzimba" class="challenge-photo" loading="lazy" />
               <h3>Degraded Land</h3>
               <p>Land degradation affecting environmental sustainability.</p>
             </article>
             <article class="challenge-card">
+                <img src="/static/images/certificate-introduction.PNG" alt="Non-Biodegradable Waste in Jenda, Mzimba" class="challenge-photo" loading="lazy" />
               <h3>Non-Biodegradable Waste</h3>
               <p>Waste pollution creating environmental and sanitation challenges.</p>
             </article>
             <article class="challenge-card">
+                <img src="/static/images/committee-posing.PNG" alt="Poor Air Quality in Jenda, Mzimba" class="challenge-photo" loading="lazy" />
               <h3>Poor Air Quality</h3>
               <p>Environmental conditions that can affect community well-being.</p>
             </article>
             <article class="challenge-card">
+                <img src="/static/images/communities-around.JPG" alt="Poor Ventilation in Jenda, Mzimba" class="challenge-photo" loading="lazy" />
               <h3>Poor Ventilation</h3>
               <p>Inadequate ventilation creating concerns for healthy living spaces.</p>
             </article>
             <article class="challenge-card">
+                <img src="/static/images/diapers.jpg" alt="Poor Sanitation in Jenda, Mzimba" class="challenge-photo" loading="lazy" />
               <h3>Poor Sanitation</h3>
               <p>Sanitation challenges requiring community awareness and action.</p>
             </article>
@@ -338,6 +349,41 @@
           </p>
         </div>
       </section>
+      <section id="support-options" class="section support-options-band">
+        <div class="container">
+          <p class="eyebrow legacy-eyebrow">Support &amp; Partnerships</p>
+          <h2>How Supporters and Partners Can Contribute</h2>
+          <p class="section-intro">
+            Every contribution helps TIJEPUCHO carry out practical community and environmental work
+            across Jenda and surrounding areas in Mzimba.
+          </p>
+          <div class="support-cards-grid">
+            <article class="support-option-card">
+              <h3>Financial &amp; Material Donations</h3>
+              <p>
+                Support tree and bamboo seedlings, sanitation awareness, waste management, and
+                assistance for vulnerable families and older persons. Reach out via the contact
+                details below to coordinate direct support.
+              </p>
+            </article>
+            <article class="support-option-card">
+              <h3>Institutional &amp; Community Partnerships</h3>
+              <p>
+                Collaborate with TIJEPUCHO on health and hospital support, youth and women&apos;s
+                empowerment, disability inclusion, and local sustainability initiatives.
+              </p>
+            </article>
+            <article class="support-option-card">
+              <h3>Volunteering &amp; Local Action</h3>
+              <p>
+                Join community clean-ups, land restoration activities, and outreach programmes
+                grounded in collective responsibility and local leadership.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
 </main>
 
   
@@ -452,5 +498,21 @@
     <p>&copy; 2026 Titemwane Jenda PUSEPA Charity Organisation (TIJEPUCHO). All rights reserved.</p>
   </div>
 </footer>
+<script>
+  document.documentElement.style.scrollBehavior = "smooth";
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener("click", function (e) {
+      var targetId = this.getAttribute("href");
+      if (targetId && targetId.length > 1) {
+        var targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  });
+</script>
+
 </body>
 </html>
