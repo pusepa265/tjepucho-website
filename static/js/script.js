@@ -57,6 +57,11 @@
 
   function openModal() {
     if (!modal) return;
+    if (form) form.reset();
+    if (visaFields) visaFields.hidden = true;
+    if (expiryWrap) expiryWrap.hidden = true;
+    if (mobileMoneyFields) mobileMoneyFields.hidden = true;
+    if (paypalFields) paypalFields.hidden = true;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     resetDonationUI();

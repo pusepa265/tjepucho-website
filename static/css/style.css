@@ -396,3 +396,9 @@ h2 {
   flex-direction: column;
   gap: 0.35rem;
 }
+
+.method-fields[hidden],
+.field-col[hidden],
+[hidden] {
+  display: none !important;
+}
