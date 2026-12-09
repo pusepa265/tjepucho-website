@@ -119,12 +119,7 @@
         <div class="cards-grid">
           {% for item in initiatives %}
           <article class="card" data-goal="{{ (item.title ~ ' ' ~ item.summary)|lower }}">
-            <img
-              src="{{ url_for('static', filename=item.image) }}"
-              alt="{{ item.title }}"
-              class="card-img"
-              onerror="this.style.display='none'"
-            />
+            <img src="/static/images/bare-land.jpeg" alt="Degraded land and soil erosion in Jenda, Mzimba" class="challenge-photo" loading="lazy" />
             <div class="card-body">
               <h3>{{ item.title }}</h3>
               <p>{{ item.summary }}</p>
