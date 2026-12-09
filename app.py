@@ -20,7 +20,7 @@ def home():
         {
             "title": "Environmental Restoration",
             "summary": "Rehabilitating degraded land, planting trees/bamboo, and encouraging eco-friendly practices.",
-            "image": "images/bare-land.jpeg",
+            "image": "images/committee-posing.PNG",
         },
     ]
     return render_template("index.html", initiatives=initiatives)
