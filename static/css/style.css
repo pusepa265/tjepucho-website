@@ -371,3 +371,28 @@ h2 {
   object-fit: contain;
   border-radius: 3px;
 }
+
+.method-fields {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.field-input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+.field-row {
+  display: flex;
+  gap: 0.6rem;
+}
+.field-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
