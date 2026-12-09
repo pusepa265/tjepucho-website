@@ -634,3 +634,101 @@ h2 {
   padding: 2px;
   flex: 0 0 auto;
 }
+
+
+/* TICOSO-inspired focus pillars and impact strip */
+.ticoso-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+@media (min-width: 768px) {
+  .ticoso-pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pillar-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  border-left: 4px solid #1f6f4a;
+  box-shadow: 0 4px 12px rgba(15, 54, 38, 0.06);
+}
+
+.pillar-num {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+.pillar-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.pillar-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #334155;
+}
+
+.pillar-health {
+  border-left-color: #0e7490;
+  background: #f0f9ff;
+}
+.pillar-health .pillar-num,
+.pillar-health h3 {
+  color: #0e7490;
+}
+
+.pillar-care {
+  border-left-color: #b45309;
+  background: #fffbeb;
+}
+.pillar-care .pillar-num,
+.pillar-care h3 {
+  color: #92400e;
+}
+
+.pillar-env {
+  border-left-color: #15803d;
+  background: #f0fdf4;
+}
+.pillar-env .pillar-num,
+.pillar-env h3 {
+  color: #15803d;
+}
+
+.impact-strip {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #cce3d6;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .impact-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.impact-item strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #165b3b;
+}
+
+.impact-item span {
+  font-size: 0.88rem;
+  color: #475569;
+}
