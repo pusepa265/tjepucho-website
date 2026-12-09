@@ -402,3 +402,120 @@ h2 {
 [hidden] {
   display: none !important;
 }
+
+
+/* Goal-matched color accents for TIJEPUCHO */
+#mission {
+  background: linear-gradient(180deg, #f2f9f5 0%, #e7f4ed 100%);
+  border-top: 3px solid #1f6f4a;
+  border-bottom: 3px solid #d4eadf;
+}
+#mission h2 {
+  color: #165b3b;
+}
+
+#initiatives {
+  background: #f7fafc;
+}
+#initiatives > .container > h2 {
+  color: #184e77;
+}
+
+#initiatives .card {
+  border-top: 4px solid #1f6f4a;
+  background: #ffffff;
+}
+#initiatives .card h3 {
+  color: #165b3b;
+}
+
+#initiatives .card:nth-child(2n) {
+  border-top-color: #184e77;
+  background: #f4f9fd;
+}
+#initiatives .card:nth-child(2n) h3 {
+  color: #184e77;
+}
+
+#initiatives .card:nth-child(3n) {
+  border-top-color: #b45309;
+  background: #fffbeb;
+}
+#initiatives .card:nth-child(3n) h3 {
+  color: #92400e;
+}
+
+#contact {
+  background: linear-gradient(135deg, #134e35 0%, #173f5f 100%);
+  color: #f8fafc;
+  padding: 40px 0;
+}
+#contact h2 {
+  color: #a7f3d0;
+}
+#contact .section-intro {
+  color: #e2e8f0;
+}
+#contact strong {
+  color: #fde68a;
+}
+#contact a {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+.site-footer {
+  background: #0f3626;
+  color: #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.site-footer p {
+  color: #cbd5e1;
+}
+
+
+#initiatives .card[data-goal*="health"],
+#initiatives .card[data-goal*="clinic"],
+#initiatives .card[data-goal*="sanitation"],
+#initiatives .card[data-goal*="hygiene"],
+#initiatives .card[data-goal*="water"] {
+  border-top-color: #0e7490;
+  background: #f0f9ff;
+}
+#initiatives .card[data-goal*="health"] h3,
+#initiatives .card[data-goal*="clinic"] h3,
+#initiatives .card[data-goal*="sanitation"] h3,
+#initiatives .card[data-goal*="hygiene"] h3,
+#initiatives .card[data-goal*="water"] h3 {
+  color: #0e7490;
+}
+
+#initiatives .card[data-goal*="environment"],
+#initiatives .card[data-goal*="tree"],
+#initiatives .card[data-goal*="bamboo"],
+#initiatives .card[data-goal*="land"],
+#initiatives .card[data-goal*="waste"] {
+  border-top-color: #15803d;
+  background: #f0fdf4;
+}
+#initiatives .card[data-goal*="environment"] h3,
+#initiatives .card[data-goal*="tree"] h3,
+#initiatives .card[data-goal*="bamboo"] h3,
+#initiatives .card[data-goal*="land"] h3,
+#initiatives .card[data-goal*="waste"] h3 {
+  color: #15803d;
+}
+
+#initiatives .card[data-goal*="elderly"],
+#initiatives .card[data-goal*="family"],
+#initiatives .card[data-goal*="families"],
+#initiatives .card[data-goal*="vulnerable"] {
+  border-top-color: #b45309;
+  background: #fffbeb;
+}
+#initiatives .card[data-goal*="elderly"] h3,
+#initiatives .card[data-goal*="family"] h3,
+#initiatives .card[data-goal*="families"] h3,
+#initiatives .card[data-goal*="vulnerable"] h3 {
+  color: #b45309;
+}
