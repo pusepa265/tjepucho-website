@@ -759,3 +759,15 @@ h2 {
   color: #334155;
   max-width: 72ch;
 }
+
+
+/* Greenish top header styling */
+.site-header {
+  background: linear-gradient(135deg, #e8f5ee 0%, #d4ede0 100%) !important;
+  border-bottom: 2px solid #1f6f4a !important;
+}
+.site-header .brand,
+.site-header .brand strong,
+.site-header .brand span {
+  color: #12482f !important;
+}
