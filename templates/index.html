@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIJEPUCHO | Titemwane Jenda PUSEPA Charity Organisation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <img
+          src="{{ url_for('static', filename='images/tjepucho-logo.JPG') }}"
+          alt="TIJEPUCHO Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div>
+          <span class="brand-name">TIJEPUCHO</span>
+          <span class="brand-sub">Jenda, Mzimba &bull; Charity Organisation</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#initiatives">Initiatives</a>
+        <button type="button" class="btn btn-primary" id="openDonateBtn">Donate</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Community-Led Action in Jenda</p>
+          <h1>Compassionate Service for Health, Sanitation &amp; Environment</h1>
+          <p class="lead">
+            Titemwane Jenda PUSEPA Charity Organisation (TIJEPUCHO) works alongside local communities
+            to support the elderly, vulnerable families, and clinics while restoring health, hygiene,
+            and our environment.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="heroDonateBtn">Support Our Work</button>
+            <a href="#initiatives" class="btn btn-secondary">Explore Initiatives</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img
+            src="{{ url_for('static', filename='images/communities-around.JPG') }}"
+            alt="TIJEPUCHO community work"
+            class="hero-img"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-card-body">
+            <strong>Local Impact First</strong>
+            <p>Practical grassroots initiatives driven by community participation in Jenda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission" class="section">
+      <div class="container">
+        <h2>Our Mission</h2>
+        <p class="section-intro">
+          To address pressing social, health, sanitation, and environmental challenges through
+          compassionate service, local partnerships, and sustainable community action.
+        </p>
+      </div>
+    </section>
+
+    <section id="initiatives" class="section section-muted">
+      <div class="container">
+        <h2>Core Initiatives</h2>
+        <div class="cards-grid">
+          {% for item in initiatives %}
+          <article class="card">
+            <img
+              src="{{ url_for('static', filename=item.image) }}"
+              alt="{{ item.title }}"
+              class="card-img"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-body">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.summary }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; 2026 TIJEPUCHO &mdash; Titemwane Jenda PUSEPA Charity Organisation</p>
+      <button type="button" class="btn btn-small" id="footerDonateBtn">Make a Donation</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="donateModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Support TIJEPUCHO</h3>
+        <button type="button" class="modal-close" id="closeDonateBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="donationForm" class="modal-body">
+        <label for="donorName">Your Name (optional)</label>
+        <input type="text" id="donorName" name="donor_name" placeholder="e.g., Kondwani Banda" />
+
+        <label for="donationAmount">Amount</label>
+        <input type="number" id="donationAmount" name="amount" min="1" step="0.01" placeholder="Enter amount" required />
+
+        <span class="field-label">Choose Payment Method</span>
+        <div class="payment-grid" id="paymentMethods">
+          <button type="button" class="pay-option" data-method="Airtel Money">Airtel Money</button>
+          <button type="button" class="pay-option" data-method="M-Pesa">M-Pesa</button>
+          <button type="button" class="pay-option" data-method="Binance Pay">Binance Pay</button>
+          <button type="button" class="pay-option" data-method="PayPal">PayPal</button>
+          <button type="button" class="pay-option" data-method="Card">Card</button>
+          <button type="button" class="pay-option" data-method="Mobile Wallet">Mobile Wallet</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Continue</button>
+        <p id="donationStatus" class="status-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
