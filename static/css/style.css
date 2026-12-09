@@ -771,3 +771,134 @@ h2 {
 .site-header .brand span {
   color: #12482f !important;
 }
+
+
+/* Old website migrated sections styling */
+.legacy-band {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+.legacy-band:nth-of-type(even) {
+  background: #f7faf8;
+}
+.legacy-eyebrow {
+  color: #1f6f4a;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.legacy-body {
+  margin-top: 12px;
+  color: #334155;
+  max-width: 72ch;
+}
+.challenge-grid,
+.timeline-grid,
+.impact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.challenge-card,
+.timeline-card,
+.impact-area-card,
+.connect-card {
+  background: #ffffff;
+  border: 1px solid #d9e6df;
+  border-radius: 12px;
+  padding: 20px;
+}
+.challenge-card h3,
+.timeline-card h3,
+.impact-area-card h3,
+.connect-card h3 {
+  color: #164e36;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.timeline-year {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: #1f6f4a;
+  background: #e8f5ee;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.vision-band {
+  background: #1f5138;
+  color: #ffffff;
+}
+.vision-eyebrow {
+  color: #b7e4c7;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.vision-band h2 {
+  color: #ffffff;
+}
+.vision-body {
+  color: #edf7f1;
+  max-width: 72ch;
+  margin-top: 12px;
+}
+.support-band {
+  background: #eef6f1;
+}
+.support-callout {
+  margin-top: 20px;
+  background: #ffffff;
+  border-left: 4px solid #1f6f4a;
+  border-radius: 10px;
+  padding: 20px;
+}
+.support-callout h3 {
+  color: #164e36;
+  margin-bottom: 10px;
+}
+.support-callout p + p {
+  margin-top: 10px;
+}
+.journey-link-wrap {
+  margin-top: 18px;
+}
+.journey-link {
+  font-weight: 700;
+  color: #1f6f4a;
+  text-decoration: none;
+}
+.journey-link:hover {
+  text-decoration: underline;
+}
+.connect-band {
+  background: #f7faf8;
+}
+.connect-card {
+  max-width: 420px;
+  margin-top: 20px;
+  text-align: center;
+}
+.impact-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e8f5ee;
+  color: #1f6f4a;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.connect-email {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+  color: #1f6f4a;
+  text-decoration: none;
+}
